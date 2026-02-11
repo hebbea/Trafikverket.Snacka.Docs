@@ -57,8 +57,8 @@ docs/
 
 ## Kontakt
 
-- **Snacka:** #snacka
-- **Email:** snacka@trafikverket.se
+- **Slack:** #snacka-integration
+- **Email:** johan.hagman@yourdomain.se
 
 ---
 

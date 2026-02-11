@@ -15,7 +15,7 @@ Innan vi börjar utveckla integrationslagret måste vi validera att alla kritisk
 
 | # | Namn | Status | Prioritet | Tid | Ansvarig |
 |---|------|--------|-----------|-----|----------|
-| 1 | AD FS → Rocket.Chat SAML | ⏳ Ej startad | 🔴 Kritisk | 2-3 dagar | TBD |
+| 1 | AD FS → Rocket.Chat OIDC | ⏳ Ej startad | 🔴 Kritisk | 2-3 dagar | TBD |
 | 2 | Rocket.Chat → Jitsi JWT | ⏳ Ej startad | 🔴 Kritisk | 2-3 dagar | TBD |
 | 3 | Jitsi Webhooks | ⏳ Ej startad | 🔴 Kritisk | 1-2 dagar | TBD |
 | 4 | Outlook → Exchange API | ⏳ Ej startad | 🔴 Kritisk | 3-4 dagar | TBD |
@@ -25,43 +25,139 @@ Innan vi börjar utveckla integrationslagret måste vi validera att alla kritisk
 
 ---
 
-## PoC-001: AD FS → Rocket.Chat SAML
+## PoC-001: AD FS → Rocket.Chat OIDC
 
-**Syfte:** Validera att användare kan logga in i Rocket.Chat med AD-konton via SAML
+**Syfte:** Validera att användare kan logga in i Rocket.Chat med AD-konton via OpenID Connect (OIDC)
 
 **Omfattning:**
-1. Konfigurera AD FS Relying Party Trust för Rocket.Chat
-2. Konfigurera SAML i Rocket.Chat
+1. Konfigurera AD FS Application Group för Rocket.Chat
+2. Konfigurera Custom OAuth (OIDC) i Rocket.Chat
 3. Testa inloggning med AD-användare
-4. Verifiera att attribut mappas korrekt:
-   - Email
-   - Namn (display name)
-   - Roll (admin, user, moderator)
-   - User ID
+4. Verifiera JWT token claims:
+   - Email (email)
+   - Namn (name)
+   - Username (preferred_username)
+   - Grupper (groups)
+   - User ID (sub)
 
 **Framgångskriterier:**
+- [ ] AD FS Application Group skapad och konfigurerad
+- [ ] Rocket.Chat Custom OAuth konfigurerad
 - [ ] Användare kan logga in med AD-konto
+- [ ] JWT token innehåller korrekta claims
 - [ ] Email visas korrekt i Rocket.Chat-profil
 - [ ] Användarnamn sätts automatiskt från AD
-- [ ] Roller mappas korrekt
+- [ ] Grupper mappas korrekt (Snacka-Users, Meeting-Moderators)
 
 **Tekniska anteckningar:**
-```xml
-<!-- AD FS Claim Rules som behövs -->
-<ClaimRule>
-  <InputClaim>mail → emailaddress</InputClaim>
-  <InputClaim>displayName → name</InputClaim>
-  <InputClaim>sAMAccountName → username</InputClaim>
-  <InputClaim>memberOf → roles</InputClaim>
-</ClaimRule>
+
+**AD FS PowerShell-kommandon:**
+```powershell
+# 1. Skapa Application Group
+Add-AdfsApplicationGroup -Name "Snacka" -Description "Rocket.Chat och integrationslager"
+
+# 2. Lägg till Server Application (Rocket.Chat)
+Add-AdfsServerApplication `
+    -ApplicationGroupIdentifier "Snacka" `
+    -Name "Snacka-RocketChat" `
+    -RedirectUri "https://snacka.yourdomain.se/_oauth/adfs" `
+    -Identifier "snacka-rocketchat" `
+    -GenerateClientSecret
+
+# Spara Client Secret som visas!
+
+# 3. Lägg till Web API (för token validation)
+Add-AdfsWebApiApplication `
+    -ApplicationGroupIdentifier "Snacka" `
+    -Name "Snacka-API" `
+    -Identifier "snacka-api"
+
+# 4. Konfigurera claims för Web API
+$transformrule = @"
+@RuleTemplate = "LdapClaims"
+@RuleName = "Get AD Attributes"
+c:[Type == "http://schemas.microsoft.com/ws/2008/06/identity/claims/windowsaccountname"]
+ => issue(store = "Active Directory", 
+    types = ("http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress",
+             "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name",
+             "preferred_username",
+             "groups"), 
+    query = ";mail,displayName,sAMAccountName,memberOf;{0}", 
+    param = c.Value);
+"@
+
+Set-AdfsWebApiApplication `
+    -TargetIdentifier "snacka-api" `
+    -IssuanceTransformRules $transformrule
+
+# 5. Bevilja permissions
+Grant-AdfsApplicationPermission `
+    -ClientRoleIdentifier "snacka-rocketchat" `
+    -ServerRoleIdentifier "snacka-api" `
+    -ScopeNames "openid","profile","email"
 ```
 
+**Rocket.Chat konfiguration:**
+```javascript
+// Administration → Settings → OAuth → Custom OAuth
+{
+  "Enable": true,
+  "URL": "https://adfs.yourdomain.se",
+  "Token Path": "/adfs/oauth2/token",
+  "Token Sent Via": "Header",
+  "Identity Token Sent Via": "Header",
+  "Identity Path": "/adfs/oauth2/userinfo",
+  "Authorize Path": "/adfs/oauth2/authorize",
+  "Scope": "openid profile email",
+  "Param Name for access token": "access_token",
+  "Id": "adfs",
+  "Button Text": "Logga in med AD",
+  "Button Color": "#1d75b8",
+  "Client ID": "snacka-rocketchat",
+  "Client Secret": "[från AD FS]",
+  "Login Style": "redirect",
+  "Key Field": "sub",
+  "Username Field": "preferred_username",
+  "Email Field": "email",
+  "Name Field": "name",
+  "Roles/Groups Field Name": "groups",
+  "Merge Roles from SSO": true
+}
+```
+
+**Förväntat JWT token payload:**
+```json
+{
+  "sub": "john.doe@yourdomain.se",
+  "preferred_username": "john.doe",
+  "email": "john.doe@yourdomain.se",
+  "name": "John Doe",
+  "groups": ["CN=Snacka-Users,OU=Groups,DC=yourdomain,DC=se"],
+  "iss": "https://adfs.yourdomain.se",
+  "aud": "snacka-api",
+  "exp": 1707667200,
+  "iat": 1707663600,
+  "auth_time": 1707663600
+}
+```
+
+**Test-steg:**
+1. Öppna Rocket.Chat i inkognito-läge
+2. Klicka "Logga in med AD"
+3. Logga in med test-användare (john.doe@yourdomain.se)
+4. Verifiera att redirect tillbaka till Rocket.Chat fungerar
+5. Verifiera användarnamn och email i profil
+6. Kontrollera JWT token i browser DevTools (Network tab)
+
 **Risker:**
-- AD FS-version stödjer inte SAML 2.0 korrekt
-- Rocket.Chat SAML-konfiguration komplex
+- AD FS Application Group-konfiguration komplex
+- Claim mappings blir fel
+- Redirect URI mismatch
 
 **Fallback:**
-- Använd OIDC istället för SAML (om AD FS 2016+)
+- Justera claim mappings i AD FS
+- Verifiera redirect URI exakt match
+- Kontrollera Client ID/Secret
 
 **Se:** [poc-001-adfs-saml.md](poc-001-adfs-saml.md) för fullständig rapport
 
@@ -69,45 +165,139 @@ Innan vi börjar utveckla integrationslagret måste vi validera att alla kritisk
 
 ## PoC-002: Rocket.Chat → Jitsi JWT
 
-**Syfte:** Validera att Rocket.Chat kan generera JWT-tokens för Jitsi-möten
+**Syfte:** Validera att vi kan generera JWT-tokens för Jitsi-möten med korrekt användaridentitet från OIDC
 
 **Omfattning:**
-1. Skapa JWT-token generation i Rocket.Chat (app eller server-side)
+1. Skapa JWT-token generation i integrationslager (.NET)
 2. Konfigurera Jitsi för JWT-validering
-3. Testa att möte kan skapas med token
-4. Verifiera att moderator-claim fungerar
+3. Testa att möte kan skapas med token innehållande användarinfo från OIDC
+4. Verifiera att moderator-claim fungerar baserat på AD-grupper
 
 **Framgångskriterier:**
-- [ ] JWT-token genereras med rätt claims
-- [ ] Jitsi accepterar token
-- [ ] Användare kan gå med i möte med token
-- [ ] Moderator-rättigheter fungerar baserat på token
+- [ ] JWT signing key genererad och konfigurerad i Jitsi
+- [ ] Integrationslager kan generera JWT med rätt claims
+- [ ] JWT innehåller användaridentitet från OIDC (sub, email, name)
+- [ ] Jitsi accepterar JWT och skapar möte
+- [ ] Användare kan gå med i möte med genererad JWT
+- [ ] Moderator-rättigheter fungerar baserat på AD-grupper (Meeting-Moderators)
+- [ ] Token expiry hanteras korrekt (default 1 timme)
 
 **Tekniska anteckningar:**
-```javascript
-// JWT claims som behövs
+
+**JWT Token struktur för Jitsi:**
+```json
 {
   "context": {
     "user": {
-      "id": "user_from_saml",
-      "name": "Full Name",
-      "email": "user@domain.se",
-      "moderator": true/false
+      "id": "john.doe@yourdomain.se",     // från OIDC 'sub' claim
+      "name": "John Doe",                   // från OIDC 'name' claim
+      "email": "john.doe@yourdomain.se",   // från OIDC 'email' claim
+      "moderator": true                     // om AD-grupp 'Meeting-Moderators'
     }
   },
-  "room": "meeting_id",
-  "iss": "snacka",
-  "aud": "jitsi",
-  "exp": timestamp + 3600
+  "room": "meeting-abc-123",                // mötes-ID vi skapar
+  "iss": "snacka",                          // vår issuer
+  "aud": "jitsi",                           // jitsi audience
+  "sub": "snacka.yourdomain.se",            // vår domain
+  "exp": 1707667200,                        // expiry (nu + 1h)
+  "iat": 1707663600                         // issued at (nu)
 }
 ```
 
+**.NET JWT Generation:**
+```csharp
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using Microsoft.IdentityModel.Tokens;
+
+public class JitsiTokenService
+{
+    private readonly string _jitsiSecret; // från config/secrets
+    
+    public string GenerateToken(ClaimsPrincipal user, string meetingId)
+    {
+        // Hämta användarinfo från OIDC claims
+        var userId = user.FindFirst("sub")?.Value;
+        var name = user.FindFirst("name")?.Value;
+        var email = user.FindFirst("email")?.Value;
+        var groups = user.FindAll("groups").Select(c => c.Value);
+        
+        // Är användare moderator?
+        var isModerator = groups.Any(g => 
+            g.Contains("Meeting-Moderators"));
+        
+        var claims = new[]
+        {
+            new Claim("context", JsonSerializer.Serialize(new
+            {
+                user = new
+                {
+                    id = userId,
+                    name = name,
+                    email = email,
+                    moderator = isModerator
+                }
+            })),
+            new Claim("room", meetingId),
+            new Claim("sub", "snacka.yourdomain.se")
+        };
+        
+        var key = new SymmetricSecurityKey(
+            Encoding.UTF8.GetBytes(_jitsiSecret));
+        var creds = new SigningCredentials(
+            key, SecurityAlgorithms.HmacSha256);
+        
+        var token = new JwtSecurityToken(
+            issuer: "snacka",
+            audience: "jitsi",
+            claims: claims,
+            expires: DateTime.UtcNow.AddHours(1),
+            signingCredentials: creds
+        );
+        
+        return new JwtSecurityTokenHandler().WriteToken(token);
+    }
+}
+```
+
+**Jitsi konfiguration (prosody):**
+```lua
+-- /etc/prosody/conf.avail/meet.yourdomain.se.cfg.lua
+VirtualHost "meet.yourdomain.se"
+    authentication = "token"
+    app_id = "snacka"
+    app_secret = "[samma secret som i .NET]"
+    allow_empty_token = false
+```
+
+**Test-flöde:**
+```
+1. Användare autentiserad via OIDC i Rocket.Chat
+2. Användare klickar /meet eller bokar möte
+3. Integrationslager får request med OIDC access token
+4. Extrahera claims från OIDC token (sub, name, email, groups)
+5. Generera Jitsi JWT med användarinfo
+6. Returnera Jitsi meeting URL + JWT
+7. Användare öppnar URL
+8. Jitsi validerar JWT
+9. Användare kommer in i möte med korrekt namn och moderator-status
+```
+
 **Risker:**
-- JWT-signing key management komplex
+- JWT signing key management komplex
+- Moderator-claim mappning från AD-grupper
 - Token expiry-hantering
+- Clock skew mellan system
+
+**Mitigering:**
+- Lagra JWT secret i Kubernetes secrets / Key Vault
+- Testa gruppbaserad moderator-logik noggrant
+- Implementera clock skew tolerance (5 min)
+- Loggning vid JWT generation/validation failures
 
 **Fallback:**
-- Använd Jitsi REST API istället (mindre säkert men enklare)
+- Om JWT-generation misslyckas: Fallback till gästläge i Jitsi (mindre säkert)
+- Manuell moderator-assignment som backup
 
 **Se:** [poc-002-rocketchat-jwt.md](poc-002-rocketchat-jwt.md) för fullständig rapport
 

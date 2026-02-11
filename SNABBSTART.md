@@ -7,7 +7,7 @@ En komplett dokumentationsstruktur för Snacka Integration Project. Alla dokumen
 ## Struktur
 
 ```
-/
+snacka-docs/
 ├── README.md                    ← Börja här!
 ├── CHECKLIST.md                 ← Använd för att spåra färdigställande
 │
@@ -75,7 +75,7 @@ git push -u origin main
 Gå igenom följande filer och ersätt alla `[TBD]` med faktiska värden:
 
 **Högsta prioritet:**
-- [x] `docs/01-project/team.md` - Fyll i roller som saknas
+- [ ] `docs/01-project/team.md` - Fyll i roller som saknas
 - [ ] `docs/03-integration/systems.md` - Fyll i versioner, URLs, kontakter för alla system
 - [ ] `docs/01-project/stakeholders.md` - Fyll i namn på stakeholders
 

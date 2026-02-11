@@ -43,13 +43,12 @@
 ### Grundinformation
 - **Syfte:** Chatt och samarbete
 - **Leverantör:** Rocket.Chat (open source)
-- **Version:** 8.1.0
-- **Hosting:** On-prem, OpenShift kluster
+- **Version:** [TBD - fyll i efter inventering]
+- **Hosting:** On-prem, [server-namn/IP]
 
 ### URLs
-- **Produktion:** https://snacka.app.trafikverket.se
-- **Test:** https://snacka-pt.app.trafikverket.se
-- **Dev:** https://snacka-utv.app.trafikverket.se
+- **Produktion:** https://snacka.yourdomain.se
+- **Test:** https://snacka-test.yourdomain.se
 - **Dev:** http://localhost:3000 (lokal Docker)
 
 ### Integration
@@ -57,7 +56,7 @@
 - **Typ:** REST API v1
 - **Dokumentation:** https://developer.rocket.chat/reference/api
 - **Auth:** Personal Access Token eller OAuth
-- **Base URL:** `https://snacka.app.trafikverket.se.se/api/v1`
+- **Base URL:** `https://snacka.yourdomain.se/api/v1`
 
 **Rate limits:**
 - 60 requests/minut per användare
@@ -65,7 +64,7 @@
 
 **Endpoints som behövs:**
 ```
-POST /channels.create           - Skapa kanal
+POST /channels.create          - Skapa kanal
 POST /chat.postMessage          - Posta meddelande
 GET  /users.info                - Hämta användarinfo
 PUT  /users.setStatus           - Sätt status
@@ -79,12 +78,13 @@ GET  /channels.members          - Hämta kanalmedlemmar
 - **Admin access:** Behövs för kanalskapande
 
 ### Kontaktperson
-- **Namn:** Andreas Hebert
-- **Roll:** Snacka-admin
-- **Email:** andreas.hebert@trafikverket.se
+- **Namn:** [TBD]
+- **Roll:** Rocket.Chat-admin
+- **Email:** [TBD]
+- **Telefon:** [TBD]
 
 ### Beroenden
-- PostgreSQL (för Snacka-data)
+- PostgreSQL (för Rocket.Chat-data)
 - MongoDB (om äldre version)
 - AD FS (för SSO)
 
@@ -92,7 +92,7 @@ GET  /channels.members          - Hämta kanalmedlemmar
 - [x] System identifierat
 - [ ] API-access beviljad
 - [ ] Service account skapad
-- [x] Test-miljö tillgänglig
+- [ ] Test-miljö tillgänglig
 - [ ] PoC genomförd
 
 ---
@@ -102,8 +102,8 @@ GET  /channels.members          - Hämta kanalmedlemmar
 ### Grundinformation
 - **Syfte:** Video- och ljudmöten
 - **Leverantör:** Jitsi (open source)
-- **Version:** 2.0.10532
-- **Hosting:** On-prem, OpenShift kluster
+- **Version:** [TBD]
+- **Hosting:** On-prem, [server-namn/IP]
 
 ### URLs
 - **Produktion:** https://meet.yourdomain.se
@@ -115,7 +115,7 @@ GET  /channels.members          - Hämta kanalmedlemmar
 - **Typ:** REST API + JWT authentication
 - **Dokumentation:** https://jitsi.github.io/handbook/docs/dev-guide/dev-guide-ljm-api
 - **Auth:** JWT tokens (vi genererar)
-- **Base URL:** `https://snacka-integration.app.trafikverket.se/api`
+- **Base URL:** `https://meet.yourdomain.se/api`
 
 **Webhooks:**
 - **Supported events:** 
@@ -123,7 +123,7 @@ GET  /channels.members          - Hämta kanalmedlemmar
   - `participant_left`
   - `meeting_started`
   - `meeting_ended`
-- **Webhook URL:** `https://snacka-api-gateway.trafikverket.se/webhooks/jitsi`
+- **Webhook URL:** `https://api-gateway.yourdomain.se/webhooks/jitsi`
 
 **JWT Claims:**
 ```json
@@ -145,17 +145,18 @@ GET  /channels.members          - Hämta kanalmedlemmar
 
 ### Credentials
 - **JWT signing key:** [Lagras i secrets management]
-- **Admin interface:** https://snacka-integration.app.trafikverket.se/admin
+- **Admin interface:** https://meet.yourdomain.se/admin
 
 ### Kapacitet
 - **Max samtidiga möten:** [TBD - test i PoC 5]
 - **Max deltagare/möte:** 50 (default Jitsi)
-- **Recording:** Jibri installerad
+- **Recording:** Jibri installerad? [TBD]
 
 ### Kontaktperson
-- **Namn:** Andreas Hebert
+- **Namn:** [TBD]
 - **Roll:** Jitsi-admin
-- **Email:** andreas.hebert@trafikverket.se
+- **Email:** [TBD]
+- **Telefon:** [TBD]
 
 ### Beroenden
 - Prosody (XMPP server)
@@ -177,13 +178,13 @@ GET  /channels.members          - Hämta kanalmedlemmar
 ### Grundinformation
 - **Syfte:** Email och kalender
 - **Leverantör:** Microsoft
-- **Version:** Exchange 2019
-- **Hosting:** On-prem
+- **Version:** [Exchange 2016/2019/Online?]
+- **Hosting:** On-prem, [server-namn/IP]
 
 ### URLs
-- **Exchange Admin Center:** https://ews.trafikverket.se/ecp
-- **OWA:** https://webmail.trafikverket.se/owa
-- **EWS endpoint:** https://ews.trafikverket.se/EWS/Exchange.asmx
+- **Exchange Admin Center:** https://exchange.yourdomain.se/ecp
+- **OWA:** https://outlook.yourdomain.se
+- **EWS endpoint:** https://exchange.yourdomain.se/EWS/Exchange.asmx
 
 ### Integration
 **API:**
@@ -191,6 +192,11 @@ GET  /channels.members          - Hämta kanalmedlemmar
   - **Dokumentation:** https://learn.microsoft.com/en-us/exchange/client-developer/web-service-reference/web-services-reference-for-exchange
   - **Auth:** Basic auth eller OAuth
   
+- **Alternativ 2:** Microsoft Graph API (om Exchange Online eller hybrid)
+  - **Dokumentation:** https://learn.microsoft.com/en-us/graph/api/resources/calendar
+  - **Auth:** OAuth 2.0
+  - **Base URL:** `https://graph.microsoft.com/v1.0`
+
 **Endpoints som behövs:**
 ```
 POST /me/events                     - Skapa kalenderhändelse
@@ -207,22 +213,23 @@ POST /me/sendMail                   - Skicka email
   - Impersonation (för att skapa events å andra användares vägnar)
 
 ### Outlook Add-in
-- **Typ:** Office Add-in
+- **Typ:** [Office Add-in eller COM add-in?]
 - **Deployment:** [Centrally deployed eller per user?]
 - **Manifest URL:** [TBD]
 
 ### Rate Limits
 - EWS: Throttling policies (varierar)
+- Graph API: ~10,000 requests/10 min per app
 
 ### Kontaktperson
-- **Namn:** Johan Medin
+- **Namn:** [TBD]
 - **Roll:** Exchange-admin
-- **Email:** johan.medin@trafikverket.se
-- **Telefon:** 57644
+- **Email:** [TBD]
+- **Telefon:** [TBD]
 
 ### Status
 - [x] System identifierat
-- [x] API-metod bestämd (EWS)
+- [ ] API-metod bestämd (EWS vs Graph)
 - [ ] Service account skapad
 - [ ] Permissions beviljade
 - [ ] Test-miljö tillgänglig
@@ -240,32 +247,93 @@ POST /me/sendMail                   - Skicka email
 
 ### URLs
 - **Federation metadata:** https://adfs.yourdomain.se/FederationMetadata/2007-06/FederationMetadata.xml
-- **SAML endpoint:** https://adfs.yourdomain.se/adfs/ls
-- **OIDC endpoint:** https://adfs.yourdomain.se/adfs/oauth2 (om Server 2016+)
+- **OIDC Discovery:** https://adfs.yourdomain.se/adfs/.well-known/openid-configuration
+- **Authorization endpoint:** https://adfs.yourdomain.se/adfs/oauth2/authorize
+- **Token endpoint:** https://adfs.yourdomain.se/adfs/oauth2/token
+- **UserInfo endpoint:** https://adfs.yourdomain.se/adfs/oauth2/userinfo
 
 ### Integration
-**SAML 2.0:**
-- **Relying Party Trust:** Behöver skapas för Rocket.Chat
-- **Claim rules:**
-  ```
-  AD Attribute → SAML Claim
-  ─────────────────────────
-  mail         → emailaddress
-  displayName  → name
-  sAMAccountName → username
-  memberOf     → roles
-  ```
-
-**OIDC (om tillgängligt):**
-- **Client ID:** [TBD]
-- **Client Secret:** [TBD]
+**OpenID Connect (OIDC):**
+- **Protocol:** OAuth 2.0 + OpenID Connect
+- **Token format:** JWT (JSON Web Tokens)
+- **Flow:** Authorization Code Flow
 - **Scopes:** openid, profile, email
 
-### Attribut som behövs
-- **user_id:** Unikt användar-ID
-- **email:** user@yourdomain.se
-- **name:** Full Name
-- **role:** admin, moderator, user
+**Application Group i AD FS:**
+```powershell
+# Application Group: "Snacka"
+# ├── Server Application: "Snacka-RocketChat"
+# │   ├── Client ID: snacka-rocketchat
+# │   ├── Client Secret: [genereras]
+# │   └── Redirect URI: https://snacka.yourdomain.se/_oauth/adfs
+# └── Web API: "Snacka-API"
+#     ├── Identifier: snacka-api
+#     └── Scopes: openid, profile, email
+```
+
+**Claims/Attribut som issuas:**
+```json
+{
+  "sub": "unique-user-id",
+  "preferred_username": "sAMAccountName from AD",
+  "email": "mail from AD",
+  "name": "displayName from AD",
+  "groups": ["memberOf from AD"]
+}
+```
+
+**Claim mappings i AD FS:**
+```
+AD Attribute          →  OIDC Claim
+──────────────────────────────────────
+mail                  →  email
+displayName           →  name
+sAMAccountName        →  preferred_username
+objectGUID            →  sub
+memberOf              →  groups
+```
+
+### Credentials
+- **Application Group:** Snacka
+- **Client ID (Rocket.Chat):** snacka-rocketchat
+- **Client Secret:** [Lagras i secrets management]
+- **API Audience:** snacka-api
+
+### JWT Token exempel
+```json
+{
+  "aud": "snacka-api",
+  "iss": "https://adfs.yourdomain.se",
+  "iat": 1707663600,
+  "exp": 1707667200,
+  "sub": "john.doe@yourdomain.se",
+  "preferred_username": "john.doe",
+  "email": "john.doe@yourdomain.se",
+  "name": "John Doe",
+  "groups": [
+    "CN=Snacka-Users,OU=Groups,DC=yourdomain,DC=se",
+    "CN=Meeting-Moderators,OU=Groups,DC=yourdomain,DC=se"
+  ]
+}
+```
+
+### .NET Integration
+```csharp
+// JWT Bearer authentication i alla API services
+services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.Authority = "https://adfs.yourdomain.se";
+        options.Audience = "snacka-api";
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true
+        };
+    });
+```
 
 ### Kontaktperson
 - **Namn:** [TBD]
@@ -275,8 +343,9 @@ POST /me/sendMail                   - Skicka email
 
 ### Status
 - [x] System identifierat
-- [ ] SAML 2.0 support verifierad
-- [ ] Relying Party Trust skapad för Rocket.Chat
+- [x] OIDC valt som protokoll (ADR-003)
+- [ ] Application Group skapad i AD FS
+- [ ] Client ID/Secret genererade
 - [ ] Claim mappings konfigurerade
 - [ ] Test-användare tillgängliga
 - [ ] PoC genomförd

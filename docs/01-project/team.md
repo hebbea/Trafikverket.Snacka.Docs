@@ -4,19 +4,19 @@
 
 | Namn | Roll | Ansvar | Kontakt |
 |------|------|--------|---------|
-| Johan Hagman | Projektägare | Övergripande ansvar, beslut, stakeholder-hantering | johan.a.hagman@trafikverket.se |
-| Andreas Hebert | Teammedlem | Systemspecialist/Systemutvecklare | andreas.hebert@trafikverket.se |
-| Jimmy Hammarberg | Teammedlem | Systemvetare/Testare | jimmy.hammarberg@trafikverket.se |
-| Pelle Ignatius | Teammedlem | Systemarkitekt | pelle.ignatius@trafikverket.se |
+| Johan Hagman | Projektägare | Övergripande ansvar, beslut, stakeholder-hantering | johan.hagman@yourdomain.se |
+| Andreas Hebert | Teammedlem | TBD | andreas.hebert@yourdomain.se |
+| Jimmy Hammarberg | Teammedlem | TBD | jimmy.hammarberg@yourdomain.se |
+| Pelle Ignatius | Teammedlem | TBD | pelle.ignatius@yourdomain.se |
 
 ## Roller som behöver fyllas
 
-- [ Pelle Ignatius ] **Teknisk lead/Arkitekt** - Tekniska beslut, arkitekturöversikt
-- [ Johan Hagman ] **Scrum Master** - Facilitera sprints, remove blockers
-- [ Andreas Hebert ] **DevOps Lead** - CI/CD, infrastruktur, deployment
-- [ Jimmy Hammarberg ] **QA Lead** - Test-strategi, kvalitetssäkring
-- [ Andreas Hebert, Claud ] **.NET utvecklare (3-5st)** - Kodning, unit tests
-- [ Andreas Hebert, Claud ] **Integrationsutvecklare** - Externa system-integrationer
+- [ ] **Teknisk lead/Arkitekt** - Tekniska beslut, arkitekturöversikt
+- [ ] **Scrum Master** - Facilitera sprints, remove blockers
+- [ ] **DevOps Lead** - CI/CD, infrastruktur, deployment
+- [ ] **QA Lead** - Test-strategi, kvalitetssäkring
+- [ ] **.NET utvecklare (3-5st)** - Kodning, unit tests
+- [ ] **Integrationsutvecklare** - Externa system-integrationer
 
 ## RACI-matris
 

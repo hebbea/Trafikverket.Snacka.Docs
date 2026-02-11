@@ -104,20 +104,45 @@ Se [sequence-outlook-booking.md](diagrams/sequence-outlook-booking.md) för full
 ## Säkerhet
 
 ### Autentisering
-- **AD FS** som Identity Provider
-- **SAML 2.0** för Rocket.Chat
-- **JWT tokens** för Jitsi Meet
-- **OAuth 2.0** för Exchange Graph API
+- **AD FS** som Identity Provider (Windows Server 2022)
+- **OpenID Connect (OIDC)** för Rocket.Chat-inloggning
+- **JWT tokens** för API-autentisering mellan services
+- **OAuth 2.0** för Exchange Graph API (om Graph API används)
+
+### Token-flöde
+```
+1. Användare loggar in via Rocket.Chat
+2. Rocket.Chat → AD FS (OIDC Authorization Code Flow)
+3. AD FS → JWT tokens (ID token + Access token)
+4. Rocket.Chat validerar ID token, skapar session
+5. API-anrop använder Access token (Bearer token)
+6. Alla microservices validerar JWT mot AD FS
+```
+
+### JWT Claims
+```json
+{
+  "sub": "user-unique-id",
+  "email": "user@yourdomain.se",
+  "name": "Full Name",
+  "preferred_username": "username",
+  "groups": ["Snacka-Users", "Meeting-Moderators"],
+  "iss": "https://adfs.yourdomain.se",
+  "aud": "snacka-api",
+  "exp": 1707667200
+}
+```
 
 ### Kommunikation
 - **TLS 1.2+** för all kommunikation
 - **mTLS** mellan microservices (om möjligt)
-- **API Gateway** hanterar all extern trafik
+- **API Gateway** hanterar all extern trafik och JWT-validering
 
 ### Data
 - **Kryptering i vila** för PostgreSQL
 - **Secrets management** via Kubernetes secrets eller Azure Key Vault
 - **PII-hantering** enligt GDPR
+- **JWT signing keys** hanteras av AD FS
 
 ## Skalning
 
@@ -197,7 +222,7 @@ Se [decisions/](decisions/) för alla Architecture Decision Records:
 
 - [ADR-001: Use .NET Microservices](decisions/001-use-dotnet-microservices.md)
 - [ADR-002: Use PostgreSQL](decisions/002-use-postgresql.md)
-- [ADR-003: Use AD FS for Identity](decisions/003-use-adfs.md)
+- [ADR-003: Use OIDC with AD FS](decisions/003-use-adfs-oidc.md)
 - [ADR-004: Use RabbitMQ for Messaging](decisions/004-use-rabbitmq.md)
 
 ## Framtida arkitektur (v2+)

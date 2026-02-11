@@ -50,9 +50,9 @@
 - [ ] Arkitektur dokumenterad: ✅ (se [overview.md](docs/02-architecture/overview.md))
 - [ ] Sekvensdiagram för huvudflöden klara: ✅
 - [ ] Architecture Decision Records skrivna:
-  - [ ] ADR-001: .NET Microservices ✅
-  - [ ] ADR-002: PostgreSQL ✅
-  - [ ] ADR-003: AD FS
+  - [x] ADR-001: .NET Microservices ✅
+  - [x] ADR-002: PostgreSQL ✅
+  - [x] ADR-003: OIDC med AD FS ✅
   - [ ] ADR-004: RabbitMQ
 - [ ] Nätverksdiagram dokumenterat
 - [ ] Säkerhetsanalys påbörjad
