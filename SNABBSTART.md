@@ -1,0 +1,134 @@
+# Snabbstart - Snacka Integration Docs
+
+## Vad du har fått
+
+En komplett dokumentationsstruktur för Snacka Integration Project. Alla dokument är förifyllda med relevant information från våra diskussioner.
+
+## Struktur
+
+```
+/
+├── README.md                    ← Börja här!
+├── CHECKLIST.md                 ← Använd för att spåra färdigställande
+│
+├── docs/
+│   ├── 01-project/              Projektinformation
+│   │   ├── team.md              ✅ Team och roller (ifyllt)
+│   │   ├── timeline.md          ✅ Detaljerad tidplan (ifyllt)
+│   │   └── stakeholders.md      ✅ Stakeholder-hantering (ifyllt)
+│   │
+│   ├── 02-architecture/         Teknisk arkitektur
+│   │   ├── overview.md          ✅ Översikt (ifyllt)
+│   │   └── decisions/           Architecture Decision Records
+│   │       ├── 001-use-dotnet-microservices.md  ✅ (ifyllt)
+│   │       └── 002-use-postgresql.md            ✅ (ifyllt)
+│   │
+│   ├── 03-integration/          Systemintegrationer
+│   │   └── systems.md           ✅ Komplett systemkarta (mall, fyll i TBD)
+│   │
+│   ├── 04-development/          Utvecklingsguider
+│   │   └── [lägg till efter behov]
+│   │
+│   ├── 05-poc/                  Proof of Concepts
+│   │   └── README.md            ✅ PoC-plan (ifyllt)
+│   │
+│   ├── 06-mvp/                  MVP-definition
+│   │   └── scope.md             ✅ MVP scope (ifyllt)
+│   │
+│   ├── 07-operations/           Drift och support
+│   │   └── runbooks/            [fyll i under projektet]
+│   │
+│   ├── 08-risks/                Risk-hantering
+│   │   └── risk-register.md     ✅ Riskregister (ifyllt)
+│   │
+│   └── 09-communication/        Kommunikation
+│       └── [se Start.md för plan]
+│
+└── templates/                   Mallar att återanvända
+    └── poc-template.md          ✅ PoC-mall (ifyllt)
+```
+
+## Nästa steg
+
+### 1. Initiera Git-repo
+
+```bash
+# Gå till mappen
+cd snacka-docs
+
+# Initiera Git
+git init
+
+# Lägg till filer
+git add .
+
+# Första commit
+git commit -m "Initial commit: Project documentation structure"
+
+# Lägg till remote (GitHub/Azure DevOps)
+git remote add origin <din-repo-url>
+git push -u origin main
+```
+
+### 2. Fyll i TBD-fält
+
+Gå igenom följande filer och ersätt alla `[TBD]` med faktiska värden:
+
+**Högsta prioritet:**
+- [x] `docs/01-project/team.md` - Fyll i roller som saknas
+- [ ] `docs/03-integration/systems.md` - Fyll i versioner, URLs, kontakter för alla system
+- [ ] `docs/01-project/stakeholders.md` - Fyll i namn på stakeholders
+
+**Före PoCs:**
+- [ ] `docs/05-poc/README.md` - Tilldela ansvariga för varje PoC
+
+### 3. Använd CHECKLIST.md
+
+`CHECKLIST.md` är din vägkarta:
+- [ ] Gå igenom alla checkboxar
+- [ ] Markera som ✅ när klart
+- [ ] Använd för GO/NO-GO beslut före utveckling
+
+### 4. Genomför PoCs
+
+Se `docs/05-poc/README.md` för detaljer. Använd `templates/poc-template.md` för att dokumentera varje PoC.
+
+### 5. Skapa fler ADRs vid behov
+
+När ni fattar viktiga arkitekturbeslut, dokumentera med Architecture Decision Records i `docs/02-architecture/decisions/`.
+
+## Tips
+
+**Versionshantera allt**
+- Alla beslut i Git → spårbarhet
+- Använd branches för större ändringar
+- Pull requests för viktiga dokument
+
+**Håll levande**
+- Uppdatera kontinuerligt under projektet
+- Varje sprint review → uppdatera status
+- Nya risker → lägg till i risk-register
+
+**Dela med teamet**
+- Onboarding: Nya teammedlemmar börjar med README.md
+- Sprint planning: Referera till user stories i scope.md
+- Retrospectives: Uppdatera lessons learned
+
+## Dokumentationsstandard
+
+**Alla dokument har:**
+- Titel och syfte högst upp
+- "Senast uppdaterad: [datum]" längst ner
+- Checkboxar [ ] för tracking
+- Status-indikatorer: ✅ ⏳ ❌
+
+**Uppdatera datum**
+När du ändrar ett dokument, uppdatera "Senast uppdaterad" längst ner.
+
+## Frågor?
+
+Kontakta Johan Hagman (projektägare)
+
+---
+
+**Lycka till med projektet!** 🚀

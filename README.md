@@ -1,20 +1,65 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+# Snacka Integration Project - Dokumentation
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+> Integrering av Rocket.Chat (Snacka), Jitsi Meet (Snacka Meet) och Microsoft Exchange för sömlös mötes- och samarbetsupplevelse.
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+## Projektöversikt
 
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
+Snacka är den naturliga samarbetsytan där chatt, möten och kalender hänger ihop utan friktion. Detta projekt integrerar tre huvudsystem:
+- **Rocket.Chat (Snacka)** - Chatt och kommunikation
+- **Jitsi Meet (Snacka Meet)** - Video- och ljudmöten
+- **Microsoft Exchange/Outlook** - Kalender och e-post
+- **AD FS** - Autentisering och identitet
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+## Projektstatus
+
+**Fas:** Projektering  
+**Status:** 🟡 Planering pågår  
+**Startat:** 2025-02-10
+
+## Team
+
+- **Projektägare:** Johan Hagman
+- **Kärnteam:** 
+  - Johan Hagman
+  - Andreas Hebert
+  - Jimmy Hammarberg
+  - Pelle Ignatius
+
+## Snabblänkar
+
+- [Målbild och UX-resa](../Start.md)
+- [Teamöversikt](docs/01-project/team.md)
+- [Arkitekturöversikt](docs/02-architecture/overview.md)
+- [MVP-scope](docs/06-mvp/scope.md)
+- [PoC-plan](docs/05-poc/README.md)
+
+## Dokumentationsstruktur
+
+```
+docs/
+├── 01-project/         Projektinformation (team, tidplan, budget)
+├── 02-architecture/    Teknisk arkitektur och design
+├── 03-integration/     Integrationsdetaljer per system
+├── 04-development/     Utvecklingsguider
+├── 05-poc/            Proof of Concepts
+├── 06-mvp/            MVP-definition
+├── 07-operations/     Drift och support
+├── 08-risks/          Risk-hantering
+└── 09-communication/  Kommunikationsplan
+```
+
+## Nästa steg
+
+- [ ] Genomföra PoC 1: AD FS → Rocket.Chat SAML
+- [ ] Dokumentera systemintegrationskarta
+- [ ] Frysa MVP-scope
+- [ ] Lösa externa beroenden (service accounts, åtkomst)
+
+## Kontakt
+
+- **Snacka:** #snacka
+- **Email:** snacka@trafikverket.se
+
+---
+
+*Senast uppdaterad: 2025-02-10*
