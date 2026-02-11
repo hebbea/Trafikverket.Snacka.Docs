@@ -3,7 +3,7 @@
 **Status:** Accepterad  
 **Datum:** 2025-02-11  
 **Beslutsfattare:** Johan Hagman, teamet  
-**Teknisk lead:** TBD
+**Teknisk lead:** Andreas Hebert
 
 ## Kontext och problem
 

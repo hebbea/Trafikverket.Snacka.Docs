@@ -150,7 +150,7 @@ GET  /channels.members          - Hämta kanalmedlemmar
 ### Kapacitet
 - **Max samtidiga möten:** [TBD - test i PoC 5]
 - **Max deltagare/möte:** 50 (default Jitsi)
-- **Recording:** Jibri installerad? [TBD]
+- **Recording:** ❌ Jibri INTE installerad i MVP (läggs till i v2)? [TBD]
 
 ### Kontaktperson
 - **Namn:** [TBD]
@@ -187,10 +187,11 @@ GET  /channels.members          - Hämta kanalmedlemmar
 - **EWS endpoint:** https://exchange.yourdomain.se/EWS/Exchange.asmx
 
 ### Integration
-**API:**
-- **Alternativ 1:** Exchange Web Services (EWS)
-  - **Dokumentation:** https://learn.microsoft.com/en-us/exchange/client-developer/web-service-reference/web-services-reference-for-exchange
-  - **Auth:** Basic auth eller OAuth
+**API:** Exchange Web Services (EWS) ✅
+- **Beslut:** EWS (Exchange on-prem, Graph API ej tillgängligt)
+- **Dokumentation:** https://learn.microsoft.com/en-us/exchange/client-developer/web-service-reference/web-services-reference-for-exchange
+- **Auth:** Basic auth eller OAuth
+- **C# Library:** Microsoft.Exchange.WebServices (EWS Managed API)
   
 - **Alternativ 2:** Microsoft Graph API (om Exchange Online eller hybrid)
   - **Dokumentation:** https://learn.microsoft.com/en-us/graph/api/resources/calendar
@@ -212,10 +213,13 @@ POST /me/sendMail                   - Skicka email
   - `Mail.Send`
   - Impersonation (för att skapa events å andra användares vägnar)
 
-### Outlook Add-in
-- **Typ:** [Office Add-in eller COM add-in?]
-- **Deployment:** [Centrally deployed eller per user?]
-- **Manifest URL:** [TBD]
+### Outlook Add-in ✅
+**Beslut:** Office Add-in (centralt deployad)
+- **Typ:** Office Add-in (Manifest v1.1 eller v3)
+- **Deployment:** Centralt via Microsoft 365 admin center eller on-prem deployment
+- **Manifest URL:** [Kommer konfigureras i PoC 4]
+- **Functionality:** "Nytt Snacka Meet-möte" knapp i Outlook ribbon
+- **Dokumentation:** https://learn.microsoft.com/en-us/office/dev/add-ins/
 
 ### Rate Limits
 - EWS: Throttling policies (varierar)

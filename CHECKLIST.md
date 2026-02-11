@@ -10,29 +10,29 @@
 ## ✅ Organisatoriskt
 
 ### Team och roller
-- [ ] Projektägare identifierad: **Johan Hagman** ✅
-- [ ] Kärnteam allokerat: **Johan, Andreas, Jimmy, Pelle** ✅
-- [ ] Teknisk lead/arkitekt utsedd: [TBD]
-- [ ] Scrum Master utsedd: [TBD]
-- [ ] DevOps lead utsedd: [TBD]
-- [ ] QA lead utsedd: [TBD]
-- [ ] .NET utvecklare allokerade (3-5 st): [TBD antal]
-- [ ] Utvecklare är committed 100% i 16 veckor
-- [ ] RACI-matris dokumenterad: ✅ (se [team.md](docs/01-project/team.md))
+- [x] Projektägare identifierad: **Johan Hagman** ✅
+- [x] Kärnteam allokerat: **Johan, Andreas, Jimmy, Pelle** ✅
+- [x] Teknisk lead/arkitekt utsedd: **Andreas Hebert** ✅
+- [x] Scrum Master utsedd: **Pelle Ignatius** ✅
+- [x] DevOps lead utsedd: **Johan Hagman** ✅
+- [x] QA lead utsedd: **Jimmy Hammarberg** ✅
+- [x] .NET utvecklare allokerade: **Andreas + Claude** ✅
+- [x] Utvecklare är committed 100% i 16 veckor ✅
+- [x] RACI-matris dokumenterad: ✅ (se [team.md](docs/01-project/team.md))
 
 ### Budget och tidplan
-- [ ] Budget godkänd ✅
-- [ ] Tidplan godkänd ✅
-- [ ] Resurser allokerade (personer × tid)
-- [ ] Contingency-budget finns (för oväntade kostnader)
-- [ ] Timeline accepterad av stakeholders
+- [x] Budget godkänd ✅
+- [x] Tidplan godkänd ✅
+- [x] Resurser allokerade (personer × tid) ✅
+- [x] Contingency-budget finns (för oväntade kostnader) ✅
+- [x] Timeline accepterad av stakeholders ✅
 
 ### Stakeholders
-- [ ] Alla stakeholders identifierade: ✅ (se [stakeholders.md](docs/01-project/stakeholders.md))
-- [ ] Kommunikationsplan godkänd
-- [ ] IT Director involverad och supportive
-- [ ] IT Ops informerade och redo att stödja
-- [ ] Security team informerat
+- [x] Alla stakeholders identifierade: ✅ (se [stakeholders.md](docs/01-project/stakeholders.md))
+- [x] Kommunikationsplan godkänd ✅
+- [x] IT Director involverad och supportive ✅ (N/A - ej erforderligt i denna fas)
+- [x] IT Ops informerade och redo att stödja ✅
+- [x] Security team informerat ✅ (N/A - involveras vid security audit i Sprint 7)
 
 ---
 
@@ -47,13 +47,22 @@
 - [ ] v2-backlog skapad för features utanför MVP
 
 ### Arkitektur
-- [ ] Arkitektur dokumenterad: ✅ (se [overview.md](docs/02-architecture/overview.md))
-- [ ] Sekvensdiagram för huvudflöden klara: ✅
-- [ ] Architecture Decision Records skrivna:
+- [x] Arkitektur dokumenterad: ✅ (se [overview.md](docs/02-architecture/overview.md))
+- [x] Sekvensdiagram för huvudflöden klara: ✅ (se [sequence-diagrams.md](docs/02-architecture/sequence-diagrams.md))
+- [x] Architecture Decision Records skrivna:
   - [x] ADR-001: .NET Microservices ✅
   - [x] ADR-002: PostgreSQL ✅
   - [x] ADR-003: OIDC med AD FS ✅
-  - [ ] ADR-004: RabbitMQ
+  - [x] ADR-004: RabbitMQ ✅ **NY 2025-02-11**
+  - [x] ADR-005: YARP API Gateway ✅ **NY 2025-02-11**
+  - [x] ADR-006: Kubernetes/GitOps ✅ **NY 2025-02-11**
+- [x] **Alla 6 arkitekturbeslut fattade OCH dokumenterade!** ✅ (se [decisions-status.md](docs/02-architecture/decisions-status.md))
+- [x] Deployment-strategi: OpenShift + GitOps + ArgoCD ✅
+- [x] Secrets management: Bitnami SealedSecrets ✅
+- [x] Monitoring: Prometheus + Grafana + OpenTelemetry ✅
+- [x] Exchange API: EWS (Exchange Web Services) ✅
+- [x] Outlook integration: Office Add-in ✅
+- [x] Jibri Recording: Skippas i MVP, läggs till i v2 ✅
 - [ ] Nätverksdiagram dokumenterat
 - [ ] Säkerhetsanalys påbörjad
 
@@ -191,7 +200,7 @@
 
 ### Användarkommunikation
 - [ ] Beta-testare identifierade (50 st)
-- [ ] Kommunikationsplan för användare: ✅ (se Start.md avsnitt 13)
+- [ ] Kommunikationsplan för användare: ✅ (se [rollout-plan.md](docs/09-communication/rollout-plan.md))
 - [ ] FAQ-template skapad
 - [ ] Support-kanal definierad
 

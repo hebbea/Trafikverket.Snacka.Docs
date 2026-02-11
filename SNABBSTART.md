@@ -10,42 +10,46 @@ En komplett dokumentationsstruktur för Snacka Integration Project. Alla dokumen
 snacka-docs/
 ├── README.md                    ← Börja här!
 ├── CHECKLIST.md                 ← Använd för att spåra färdigställande
+├── CHANGELOG-OIDC.md            ← Ändringslogg OIDC-uppdatering
 │
 ├── docs/
 │   ├── 01-project/              Projektinformation
-│   │   ├── team.md              ✅ Team och roller (ifyllt)
-│   │   ├── timeline.md          ✅ Detaljerad tidplan (ifyllt)
-│   │   └── stakeholders.md      ✅ Stakeholder-hantering (ifyllt)
+│   │   ├── team.md              ✅ Team och roller
+│   │   ├── timeline.md          ✅ Detaljerad tidplan
+│   │   └── stakeholders.md      ✅ Stakeholder-hantering
 │   │
 │   ├── 02-architecture/         Teknisk arkitektur
-│   │   ├── overview.md          ✅ Översikt (ifyllt)
+│   │   ├── overview.md          ✅ Arkitekturöversikt
+│   │   ├── sequence-diagrams.md ✅ Sekvensdiagram (NYT!)
 │   │   └── decisions/           Architecture Decision Records
-│   │       ├── 001-use-dotnet-microservices.md  ✅ (ifyllt)
-│   │       └── 002-use-postgresql.md            ✅ (ifyllt)
+│   │       ├── 001-use-dotnet-microservices.md  ✅
+│   │       ├── 002-use-postgresql.md            ✅
+│   │       └── 003-use-adfs-oidc.md             ✅
 │   │
 │   ├── 03-integration/          Systemintegrationer
-│   │   └── systems.md           ✅ Komplett systemkarta (mall, fyll i TBD)
+│   │   └── systems.md           ✅ Komplett systemkarta
 │   │
 │   ├── 04-development/          Utvecklingsguider
-│   │   └── [lägg till efter behov]
+│   │   └── user-experience.md   ✅ UX-resa (NYT!)
 │   │
 │   ├── 05-poc/                  Proof of Concepts
-│   │   └── README.md            ✅ PoC-plan (ifyllt)
+│   │   └── README.md            ✅ PoC-plan
 │   │
 │   ├── 06-mvp/                  MVP-definition
-│   │   └── scope.md             ✅ MVP scope (ifyllt)
+│   │   └── scope.md             ✅ MVP scope
 │   │
 │   ├── 07-operations/           Drift och support
+│   │   ├── policies.md          ✅ Policy och regelverk (NYT!)
 │   │   └── runbooks/            [fyll i under projektet]
 │   │
 │   ├── 08-risks/                Risk-hantering
-│   │   └── risk-register.md     ✅ Riskregister (ifyllt)
+│   │   └── risk-register.md     ✅ Riskregister
 │   │
 │   └── 09-communication/        Kommunikation
-│       └── [se Start.md för plan]
+│       └── rollout-plan.md      ✅ Rollout-plan (NYT!)
 │
 └── templates/                   Mallar att återanvända
-    └── poc-template.md          ✅ PoC-mall (ifyllt)
+    └── poc-template.md          ✅ PoC-mall
 ```
 
 ## Nästa steg

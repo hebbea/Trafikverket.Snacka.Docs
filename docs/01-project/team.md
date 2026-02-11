@@ -4,19 +4,22 @@
 
 | Namn | Roll | Ansvar | Kontakt |
 |------|------|--------|---------|
-| Johan Hagman | Projektägare | Övergripande ansvar, beslut, stakeholder-hantering | johan.hagman@yourdomain.se |
-| Andreas Hebert | Teammedlem | TBD | andreas.hebert@yourdomain.se |
-| Jimmy Hammarberg | Teammedlem | TBD | jimmy.hammarberg@yourdomain.se |
-| Pelle Ignatius | Teammedlem | TBD | pelle.ignatius@yourdomain.se |
+| Johan Hagman | Projektägare & DevOps Lead | Övergripande ansvar, beslut, stakeholder-hantering, CI/CD, infrastruktur | johan.a.hagman@trafikverket.se |
+| Andreas Hebert | Teknisk Lead & Utvecklare | Tekniska beslut, arkitekturöversikt, .NET-utveckling, systemintegration | andreas.hebert@trafikverket.se |
+| Jimmy Hammarberg | QA Lead | Test-strategi, kvalitetssäkring, teststrategi, testning | jimmy.hammarberg@trafikverket.se |
+| Pelle Ignatius | Scrum Master & Arkitekt | Facilitera sprints, remove blockers, systemarkitektur | pelle.ignatius@trafikverket.se |
+| Claude | AI-utvecklare | .NET-utveckling, kodgenerering, dokumentation, integrationsutveckling | - |
 
-## Roller som behöver fyllas
+## Roller - Tilldelade
 
-- [ ] **Teknisk lead/Arkitekt** - Tekniska beslut, arkitekturöversikt
-- [ ] **Scrum Master** - Facilitera sprints, remove blockers
-- [ ] **DevOps Lead** - CI/CD, infrastruktur, deployment
-- [ ] **QA Lead** - Test-strategi, kvalitetssäkring
-- [ ] **.NET utvecklare (3-5st)** - Kodning, unit tests
-- [ ] **Integrationsutvecklare** - Externa system-integrationer
+Alla nyckelroller är nu tilldelade:
+
+- [x] **Teknisk lead/Arkitekt** - **Andreas Hebert** - Tekniska beslut, arkitekturöversikt
+- [x] **Scrum Master** - **Pelle Ignatius** - Facilitera sprints, remove blockers
+- [x] **DevOps Lead** - **Johan Hagman** - CI/CD, infrastruktur, deployment
+- [x] **QA Lead** - **Jimmy Hammarberg** - Test-strategi, kvalitetssäkring
+- [x] **.NET utvecklare** - **Andreas Hebert + Claude** - Kodning, unit tests, microservices
+- [x] **Integrationsutvecklare** - **Andreas Hebert + Claude** - Externa system-integrationer
 
 ## RACI-matris
 
